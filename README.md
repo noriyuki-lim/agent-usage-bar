@@ -45,3 +45,7 @@ Visual Studio 2022 Build Tools の MSVC x64 と Windows SDK を導入し、Power
 ```
 
 配布用 ZIP と SHA-256 チェックサムを作るには、PowerShell で `.\scripts\package.ps1 -Version 0.1.0` を実行する。
+
+## ライセンス
+
+[MIT License](LICENSE)
