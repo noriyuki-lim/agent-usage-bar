@@ -15,6 +15,8 @@ $archive = Join-Path (Split-Path -Parent $exe) $name
 $files = @($exe, (Join-Path $root 'README.md'))
 $license = Join-Path $root 'LICENSE'
 if (Test-Path -LiteralPath $license -PathType Leaf) { $files += $license }
+$docs = Join-Path $root 'docs'
+if (Test-Path -LiteralPath $docs -PathType Container) { $files += $docs }
 Compress-Archive -LiteralPath $files -DestinationPath $archive -Force
 
 $sha256 = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()

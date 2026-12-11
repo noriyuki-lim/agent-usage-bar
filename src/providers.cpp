@@ -42,6 +42,21 @@ std::filesystem::path claude_statusline_path() {
     return folder / L"agent-usage-bar-statusline.json";
 }
 
+struct SpendPeriod {
+    std::string_view id;
+    const wchar_t* label;
+};
+
+const SpendPeriod* spend_period(const json::Value& spend) {
+    static constexpr std::array periods{
+        SpendPeriod{"daily", L"日次支出上限"},
+        SpendPeriod{"weekly", L"週次支出上限"},
+        SpendPeriod{"monthly", L"月次支出上限"}
+    };
+    const auto found = std::ranges::find(periods, spend["period"].str(), &SpendPeriod::id);
+    return found == periods.end() ? nullptr : &*found;
+}
+
 Usage claude_statusline_limits(const json::Value& limits) {
     Usage usage;
     add_bucket(usage, "five_hour", L"5時間枠", limits["five_hour"]["used_percentage"].num(),
@@ -50,7 +65,14 @@ Usage claude_statusline_limits(const json::Value& limits) {
                epoch(limits["seven_day"]["resets_at"]), false);
     if (usage.buckets.empty()) {
         const auto& spend = limits["spend_limit"];
-        add_bucket(usage, "spend_limit", L"支出上限", spend["used_percentage"].num(),
+        const auto* period = spend_period(spend);
+        auto percentage = spend["used_percentage"].num();
+        if (percentage < 0) {
+            const auto used = spend["used_usd"].num();
+            const auto limit = spend["limit_usd"].num();
+            if (used >= 0 && limit > 0) percentage = 100 * (std::min(used, limit) / limit);
+        }
+        add_bucket(usage, "spend_limit", period ? period->label : L"支出上限", percentage,
                    epoch(spend["resets_at"]), true);
     }
     return usage;
@@ -191,7 +213,7 @@ CliReply run_cli(bool codex_server, HANDLE cancel) {
         return WriteFile(rpc_writer.get(), message.data(), static_cast<DWORD>(message.size()), &wrote, nullptr) &&
                wrote == message.size();
     };
-    if (codex_server && !send(R"({"id":1,"method":"initialize","params":{"clientInfo":{"name":"agent-usage-bar","version":"0.1.0"}}})" "\n"))
+    if (codex_server && !send(R"({"id":1,"method":"initialize","params":{"clientInfo":{"name":"agent-usage-bar","version":"0.1.1"}}})" "\n"))
         return {cli_issue, {}};
 
     const auto deadline = GetTickCount64() + (codex_server ? 12000 : 30000);
@@ -332,8 +354,13 @@ int record_claude_statusline() {
         auto sample = std::format("{{\"fetched\":{},\"rate_limits\":{{", now_seconds());
         bool comma = false;
         for (const auto& bucket : usage.buckets) {
-            sample += std::format("{}\"{}\":{{\"used_percentage\":{},\"resets_at\":{}}}",
+            sample += std::format("{}\"{}\":{{\"used_percentage\":{},\"resets_at\":{}",
                                   comma ? "," : "", bucket.id, bucket.used, bucket.reset);
+            if (bucket.id == "spend_limit") {
+                if (const auto* period = spend_period(limits["spend_limit"]))
+                    sample += std::format(",\"period\":\"{}\"", period->id);
+            }
+            sample += '}';
             comma = true;
         }
         sample += "}}";

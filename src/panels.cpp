@@ -36,7 +36,7 @@ std::wstring issue_text(Issue issue, size_t provider) {
         case Issue::response: return L"応答から利用枠を読み取れなかった。次回の更新で再試行する。";
         case Issue::cli: return L"agy /usage を実行できなかった。Antigravity CLI の起動とログインを確認。";
         case Issue::timeout: return L"Antigravity CLI が30秒以内に応答しなかった。";
-        case Issue::no_quota: return L"Claude Code の statusLine に利用枠が含まれていない。";
+        case Issue::no_quota: return L"statusLine に利用枠がない。Claude Code の /usage で確認。";
         case Issue::claude_statusline: return L"Claude Code の statusLine から利用枠を受け取っていない。";
         case Issue::codex_cli: return L"Codex CLI の導入と ChatGPT へのログインを確認。";
         case Issue::codex_timeout: return L"Codex CLI が12秒以内に応答しなかった。";
