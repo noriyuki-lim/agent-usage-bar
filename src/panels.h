@@ -22,6 +22,8 @@ class Panels {
 
     static LRESULT CALLBACK detail_proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
     static LRESULT CALLBACK setting_proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
+    void resize_details(HWND window, UINT dpi);
+    int layout_details(HDC dc, RECT client, UINT dpi, bool draw) const;
     void paint_details(HWND window);
     void scroll_by(int pixels);
 
