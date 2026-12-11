@@ -56,6 +56,8 @@ Visual Studio 2022 Build Tools の MSVC x64 と Windows SDK を導入し、Power
 
 配布用 ZIP と SHA-256 チェックサムを作るには、PowerShell で `.\scripts\package.ps1 -Version 0.1.1` を実行する。
 
+再配布の許諾を得たPNG画像は `assets/claude.png`、`assets/codex.png`、`assets/antigravity.png` に置くと、ビルド時にEXEへ組み込める。画像がない場合や読み込めない場合は `C`、`X`、`A` を表示する。
+
 ## ライセンス
 
 [MIT License](LICENSE)

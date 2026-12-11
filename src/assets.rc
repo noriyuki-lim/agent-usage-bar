@@ -1,0 +1,12 @@
+#include <winres.h>
+#include "assets.h"
+
+#ifdef ICON_CLAUDE
+ID_PNG_CLAUDE RCDATA "claude.png"
+#endif
+#ifdef ICON_CODEX
+ID_PNG_CODEX RCDATA "codex.png"
+#endif
+#ifdef ICON_ANTIGRAVITY
+ID_PNG_ANTIGRAVITY RCDATA "antigravity.png"
+#endif
