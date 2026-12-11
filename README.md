@@ -4,7 +4,7 @@ Windows 11のタスクバーに Claude Code、Codex、Antigravity の利用枠�
 
 ![タスクバーと詳細パネルの表示例](docs/images/usage-bar.png)
 
-表示例の数値はサンプル。
+固有版の画面例。公開版のツール表示は C・X・A で、Enterprise に直接ログインしている場合の利用量は Claude Code の `/usage` で確認できる。
 
 ## ダウンロード
 
