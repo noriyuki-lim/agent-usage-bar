@@ -1,0 +1,22 @@
+# Build outputs
+build/
+dist/
+out/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.lib
+*.exp
+*.log
+
+# Local state & secrets (never commit)
+config.json
+state.json
+*.local.json
+
+# IDE / OS
+.vs/
+.vscode/
+Thumbs.db
+Desktop.ini
