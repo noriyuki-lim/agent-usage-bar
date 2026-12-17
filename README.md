@@ -4,11 +4,11 @@ Windows 11のタスクバーに Claude Code、Codex、Antigravity の利用枠�
 
 ![タスクバーと詳細パネルの表示例](docs/images/usage-bar.png)
 
-固有版の画面例。公開版のツール表示は C・X・A で、Enterprise に直接ログインしている場合の利用量は Claude Code の `/usage` で確認できる。
+固有版の画面例。Enterprise に直接ログインしている場合の利用量は Claude Code の `/usage` で確認できる。
 
 ## ダウンロード
 
-[GitHub Releases](https://github.com/noriyuki-lim/agent-usage-bar-release/releases/latest) から Windows x64用 ZIP を取得する。展開後、任意の場所に置いた `agent-usage-bar.exe` を起動する。アンインストーラーは不要。右クリックメニューの「終了」で閉じる。自動起動を有効にした場合は、実行ファイルを移動や削除する前にメニューで解除する。
+[GitHub Releases](https://github.com/noriyuki-lim/agent-usage-bar/releases/latest) から Windows x64用 ZIP を取得する。展開後、任意の場所に置いた `agent-usage-bar.exe` を起動する。アンインストーラーは不要。右クリックメニューの「終了」で閉じる。自動起動を有効にした場合は、実行ファイルを移動や削除する前にメニューで解除する。
 
 対象は Windows 11 x64。Windows 11 25H2で動作確認済み。配布バイナリにはコード署名が付いていない。
 
