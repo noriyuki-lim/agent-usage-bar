@@ -43,7 +43,7 @@ Claude Code の設定例。パスは展開した実行ファイルの場所に�
 
 アプリは認証情報を読み取ったり保存したりしない。Codex と Antigravity の通信とログインは、それぞれ導入済みのCLIが扱う。Claude Code の連携では、利用率、リセット時刻、取得時刻、支出上限の期間だけを `CLAUDE_CONFIG_DIR` またはユーザーの `.claude` ディレクトリ内の `agent-usage-bar-statusline.json` に保存する。端末の設定と前回値は `%APPDATA%/agent-usage-bar-release/` に保存する。
 
-製品名は対応ツールを示すために使っている。
+バーと詳細パネルの製品名とアイコンは、利用量がどのツールのものかを示すために使っている。Agent Usage Bar は各社と提携していない。[アイコンの出典と権利表示](docs/third-party-icons.md)
 
 ## ソースからビルド
 
@@ -56,7 +56,7 @@ Visual Studio 2022 Build Tools の MSVC x64 と Windows SDK を導入し、Power
 
 配布用 ZIP と SHA-256 チェックサムを作るには、PowerShell で `.\scripts\package.ps1 -Version 0.1.1` を実行する。
 
-再配布の許諾を得たPNG画像は `assets/claude.png`、`assets/codex.png`、`assets/antigravity.png` に置くと、ビルド時にEXEへ組み込める。画像がない場合や読み込めない場合は `C`、`X`、`A` を表示する。
+ビルド時に `assets/` の製品アイコンをEXEへ組み込む。画像がない場合や読み込めない場合は `C`、`X`、`A` を表示する。
 
 ## ライセンス
 
